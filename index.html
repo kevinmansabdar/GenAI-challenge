@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Kevin Mansabdar — Resume</title>
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Apply theme early to avoid flash -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("theme"); // "dark" or "light"
+      const systemDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      const initial = saved || (systemDark ? "dark" : "light");
+      if (initial === "dark") root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+    })();
+  </script>
+
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="monogram" aria-hidden="true">KM</div>
+        <div class="title">
+          <strong>Kevin Mansabdar</strong>
+          <span>Resume • Ames, IA</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill" role="search">
+          <span class="muted" aria-hidden="true">⌘</span>
+          <input id="search" type="search" placeholder="Search (skills, projects, roles…)" autocomplete="off" />
+          <span class="k" aria-hidden="true">K</span>
+        </div>
+
+        <button class="btn" id="themeBtn" type="button" title="Toggle theme">
+          🌗 <span class="muted" id="themeLabel">Theme</span>
+        </button>
+
+        <button class="btn" id="expandBtn" type="button" title="Expand/collapse all">
+          ⤢ <span class="muted" id="expandLabel">Expand</span>
+        </button>
+
+        <button class="btn primary" id="printBtn" type="button" title="Save as PDF / Print">
+          ⬇︎ <span>PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ✅ HERO GRID: left = intro card, right = photo + skills + education -->
+    <section class="hero">
+
+      <!-- LEFT COLUMN -->
+      <div class="card" data-section="header">
+        <h1>Kevin Mansabdar</h1>
+        <p class="subtitle">
+          Curious and driven Computer Science student with minors in Applied AI and Entrepreneurship with hands-on experience building
+          web and backend applications, writing clear technical documentation, and debugging complex logic.
+          Skilled in JavaScript, React, Node.js, Python, SQL, and working with APIs and databases.
+          Comfortable in Agile-style environments with standups, collaboration, and code reviews.
+        </p>
+
+        <div class="meta">
+          <span>📍 Ames, IA</span>
+          <a href="mailto:kevinmansabdar23@gmail.com">✉️ kevinmansabdar23@gmail.com</a>
+          <a href="tel:+15159168670">📞 (515) 916-8670</a>
+          <a href="https://www.linkedin.com/in/kevin-mansabdar" target="_blank" rel="noreferrer">in LinkedIn</a>
+          <a href="https://kevinmansabdar.notion.site/" target="_blank" rel="noreferrer">Notion Portfolio</a>
+        </div>
+
+        <div class="filters" aria-label="Quick filters">
+          <button class="tag" data-filter="experience" aria-pressed="true" type="button">Experience</button>
+          <button class="tag" data-filter="projects" aria-pressed="true" type="button">Projects</button>
+          <button class="tag" data-filter="skills" aria-pressed="true" type="button">Skills</button>
+          <button class="tag" data-filter="education" aria-pressed="true" type="button">Education</button>
+          <button class="tag" data-filter="leadership" aria-pressed="true" type="button">Leadership</button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="stack">
+
+        <!-- ✅ PHOTO IN THE EMPTY RIGHT SPACE -->
+        <div class="card profile-card" data-section="profile">
+          <a class="profile-photo-btn" href="./Kevin.jpg" target="_blank" rel="noreferrer" aria-label="Open profile photo">
+            <span class="profile-glow" aria-hidden="true"></span>
+            <img class="profile-photo" src="./Kevin.jpg" alt="Kevin Mansabdar" />
+          </a>
+
+          <div class="profile-caption">
+            <div class="profile-name">Kevin Mansabdar</div>
+            <div class="profile-sub">Computer Science • Applied AI • Entrepreneurship</div>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="card" data-section="skills">
+          <div class="section">
+            <h2>Technical Skills</h2>
+
+            <details open class="resume-block">
+              <summary>
+                <div>
+                  <div class="role">Languages</div>
+                  <div class="org">Core programming stack</div>
+                </div>
+                <div class="caret" aria-hidden="true">⌄</div>
+              </summary>
+              <div class="chips" style="margin-top:12px">
+                <span class="chip">Java</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">React</span>
+                <span class="chip">Python</span>
+                <span class="chip">Node.js</span>
+                <span class="chip">SQL</span>
+                <span class="chip">HTML/CSS</span>
+              </div>
+            </details>
+
+            <details class="resume-block">
+              <summary>
+                <div>
+                  <div class="role">Tools</div>
+                  <div class="org">Workflow & tooling</div>
+                </div>
+                <div class="caret" aria-hidden="true">⌄</div>
+              </summary>
+              <div class="chips" style="margin-top:12px">
+                <span class="chip">MongoDB</span>
+                <span class="chip">Git/GitHub</span>
+                <span class="chip">Postman</span>
+                <span class="chip">VS Code</span>
+                <span class="chip">Linux (familiar)</span>
+              </div>
+            </details>
+
+            <details class="resume-block">
+              <summary>
+                <div>
+                  <div class="role">Strengths</div>
+                  <div class="org">How I work</div>
+                </div>
+                <div class="caret" aria-hidden="true">⌄</div>
+              </summary>
+              <div class="chips" style="margin-top:12px">
+                <span class="chip">Documentation</span>
+                <span class="chip">Debugging</span>
+                <span class="chip">Testing</span>
+                <span class="chip">Problem-solving</span>
+                <span class="chip">Attention to detail</span>
+                <span class="chip">Agile collaboration</span>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card" data-section="education">
+          <div class="section">
+            <h2>Education</h2>
+            <div class="item">
+              <div class="row">
+                <div>
+                  <div class="role">Iowa State University <span class="muted">| Junior</span></div>
+                  <div class="org">B.S. Computer Science • Minor in Applied AI and Entrepreneurship</div>
+                </div>
+                <div class="when">Aug 2023 – May 2027</div>
+              </div>
+              <ul>
+                <li><strong>Relevant Coursework:</strong> Software Engineering, Object-Oriented Programming, Data Structures, Applied AI, Web Development.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- Rest of your sections stay same -->
+    <section class="card section" style="margin-top:18px" data-section="experience">
+      <h2>Professional Experience</h2>
+
+      <details open class="resume-block">
+        <summary>
+          <div>
+            <div class="role">Tech Support Assistant — Center for Excellence, Learning and Teaching (CELT)</div>
+            <div class="org">Student Staff</div>
+          </div>
+          <div class="row" style="align-items:center">
+            <div class="when">Jan 2024 – Present</div>
+            <div class="caret" aria-hidden="true">⌄</div>
+          </div>
+        </summary>
+        <ul>
+          <li>Troubleshoot and test internal applications to keep systems reliable for faculty and staff.</li>
+          <li>Write step-by-step workflow and process documentation used across the department.</li>
+          <li>Work with multiple teams to understand issues, share updates, and improve processes.</li>
+        </ul>
+      </details>
+
+      <details class="resume-block">
+        <summary>
+          <div>
+            <div class="role">Undergraduate Research Assistant — Iowa State University</div>
+            <div class="org">Student Assistant</div>
+          </div>
+          <div class="row" style="align-items:center">
+            <div class="when">Oct 2023 – Nov 2025</div>
+            <div class="caret" aria-hidden="true">⌄</div>
+          </div>
+        </summary>
+        <ul>
+          <li>Developed Python and JavaScript scripts to automate multi-step workflows and data handling.</li>
+          <li>Debugged logic, validated outputs, and documented results so others could reuse the code.</li>
+          <li>Broke high-level requirements into smaller tasks and implemented them iteratively.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card section" style="margin-top:18px" data-section="projects">
+      <h2>Projects</h2>
+
+      <details open class="resume-block">
+        <summary>
+          <div>
+            <div class="role">SkyValor Airlines Backend System</div>
+            <div class="org">Python • Node.js • Express • MongoDB • REST APIs • Postman</div>
+          </div>
+          <div class="caret" aria-hidden="true">⌄</div>
+        </summary>
+        <ul>
+          <li>Built and tested REST API endpoints for aircraft and route operations using JSON.</li>
+          <li>Used Postman and Git to debug routes, fix issues, and keep behavior consistent.</li>
+          <li>Documented API inputs, outputs, and common error cases for easier team use.</li>
+        </ul>
+      </details>
+
+      <details class="resume-block">
+        <summary>
+          <div>
+            <div class="role">SkillFlix: Online Course Enrollment Platform</div>
+            <div class="org">React • JavaScript • TailwindCSS</div>
+          </div>
+          <div class="caret" aria-hidden="true">⌄</div>
+        </summary>
+        <ul>
+          <li>Designed and implemented modular React components for a multi-page web app.</li>
+          <li>Managed component state and props to handle user interactions and data flow.</li>
+          <li>Collaborated in an Agile-style environment using Git/GitHub and code reviews.</li>
+        </ul>
+      </details>
+
+      <details class="resume-block">
+        <summary>
+          <div>
+            <div class="role">Ultimate To-Do List Automation System</div>
+            <div class="org">Python • JSON</div>
+          </div>
+          <div class="caret" aria-hidden="true">⌄</div>
+        </summary>
+        <ul>
+          <li>Built a Python automation workflow using state + rule logic on JSON data.</li>
+          <li>Tested edge cases, adjusted logic, and verified outputs to ensure correctness.</li>
+          <li>Wrote simple technical notes explaining how the system works and how to extend it.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card section" style="margin-top:18px" data-section="leadership">
+      <h2>Leadership</h2>
+      <details open class="resume-block">
+        <summary>
+          <div>
+            <div class="role">Cyclone Aide (University Ambassador)</div>
+            <div class="org">Iowa State University</div>
+          </div>
+          <div class="row" style="align-items:center">
+            <div class="when">Apr 2024 – Aug 2024</div>
+            <div class="caret" aria-hidden="true">⌄</div>
+          </div>
+        </summary>
+        <ul>
+          <li>Communicated important information clearly to large groups of new students and families.</li>
+          <li>Practiced teamwork, time management, and staying organized under busy schedules.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="muted" style="padding:18px 4px 0; font-size:13px;">
+      Tip: Press <strong>⌘K</strong> (Mac) or <strong>Ctrl+K</strong> (Windows) to jump into search.
+    </footer>
+  </div>
+</body>
+</html>
